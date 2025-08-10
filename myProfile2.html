@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #141E30, #243B55);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+        .container {
+            width: 90vw;
+            max-width: 800px;
+            height: 90vh;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+        }
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 5px solid white;
+            transition: transform 0.3s ease;
+        }
+        .profile-img:hover {
+            transform: scale(1.1);
+        }
+        h2 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        .info {
+            width: 100%;
+            font-size: 18px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            text-align: left;
+        }
+        .info p {
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        .button {
+            padding: 14px 25px;
+            background: #FF6F61;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        .button:hover {
+            background: #E63946;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="profile_picture.jpg" alt="Profile Picture" class="profile-img">
+        <h2>USER NAME</h2>
+        <div class="info">
+            <p><strong>Email:</strong> username@example.com</p>
+            <p><strong>Phone:</strong> +1 234 567 890</p>
+            <p><strong>Address:</strong> 123, city, state, country</p>
+            <p><strong>Date of Birth:</strong> Jan 1, 2004</p>
+            <p><strong>Account Status:</strong> Active</p>
+        </div>
+        <div class="button-container">
+            <button class="button" onclick="location.href='edit_profile.html'">Edit Profile</button>
+            <button class="button" onclick="location.href='settings.html'">Settings</button>
+            <button class="button" onclick="location.href='logout.html'"><a href="loginPage.html">Log Out</a></button>
+        </div>
+    </div>
+</body>
+</html>
+
+
+

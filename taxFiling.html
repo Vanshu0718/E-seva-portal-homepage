@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Filing Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #28a745, #85d85c);
+            color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.3);
+            color: black;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            background: #218838;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .tab {
+            cursor: pointer;
+            color: white;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        .tab:hover, .tab.active {
+            background: #1e7e34;
+        }
+        .content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+        }
+        .active {
+            display: block;
+        }
+        .button {
+            padding: 12px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+        .button:hover {
+            background: #218838;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tax Filing Services</h1>
+        <div class="tabs">
+            <div class="tab active" onclick="openTab('file', this)">File Tax</div>
+            <div class="tab" onclick="openTab('history', this)">Tax History</div>
+            <div class="tab" onclick="openTab('status', this)">Check Status</div>
+            <div class="tab" onclick="openTab('details', this)">Your Details</div>
+        </div>
+        <div id="file" class="content active">
+            <h2>File Your Tax</h2>
+            <img src="file_tax.jpg" alt="File Tax">
+            <p>Start your tax filing process online.</p>
+            <button class="button" onclick="location.href='file_tax_form.html'">Proceed to Filing</button>
+        </div>
+        <div id="history" class="content">
+            <h2>Tax Filing History</h2>
+            <img src="history_tax.jpg" alt="Tax History">
+            <p>View your past tax filing records.</p>
+            <button class="button" onclick="location.href='tax_history.html'">View History</button>
+        </div>
+        <div id="status" class="content">
+            <h2>Check Tax Filing Status</h2>
+            <img src="status_tax.jpg" alt="Check Tax Status">
+            <p>Track the status of your tax filing.</p>
+            <button class="button" onclick="location.href='status_check_tax.html'">Check Status</button>
+        </div>
+        <div id="details" class="content">
+            <h2>Your Tax Details</h2>
+            <img src="details_tax.jpg" alt="Your Tax Details">
+            <p>View your registered tax details.</p>
+            <button class="button" onclick="location.href='user_details_tax.html'">View Details</button>
+        </div>
+    </div>
+    <script>
+        function openTab(tabId, element) {
+            document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

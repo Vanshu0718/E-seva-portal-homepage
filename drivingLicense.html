@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driving License Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #ff4b1f, #ff9068);
+            color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.3);
+            color: black;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            background: #d84315;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .tab {
+            cursor: pointer;
+            color: white;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        .tab:hover, .tab.active {
+            background: #bf360c;
+        }
+        .content {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+        }
+        .active {
+            display: block;
+        }
+        .button {
+            padding: 12px 20px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s ease;
+        }
+        .button:hover {
+            background: #e64a19;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Driving License Services</h1>
+        <div class="tabs">
+            <div class="tab active" onclick="openTab('apply', this)">Apply</div>
+            <div class="tab" onclick="openTab('renew', this)">Renewal</div>
+            <div class="tab" onclick="openTab('status', this)">Check Status</div>
+            <div class="tab" onclick="openTab('details', this)">Your Details</div>
+        </div>
+        <div id="apply" class="content active">
+            <h2>Apply for Driving License</h2>
+            <img src="apply_dl.jpg" alt="Apply for Driving License">
+            <p>Complete the application process online.</p>
+            <button class="button" onclick="location.href='apply_dl_form.html'">Proceed to Application</button>
+        </div>
+        <div id="renew" class="content">
+            <h2>Renew Your License</h2>
+            <img src="renew_dl.jpg" alt="Renew Driving License">
+            <p>Extend the validity of your existing license.</p>
+            <button class="button" onclick="location.href='renew_dl_form.html'">Proceed to Renewal</button>
+        </div>
+        <div id="status" class="content">
+            <h2>Check Application Status</h2>
+            <img src="status_dl.jpg" alt="Check License Status">
+            <p>Track the status of your driving license application.</p>
+            <button class="button" onclick="location.href='status_check_dl.html'">Check Status</button>
+        </div>
+        <div id="details" class="content">
+            <h2>Your Driving License Details</h2>
+            <img src="details_dl.jpg" alt="Your Driving License Details">
+            <p>View your registered driving license details.</p>
+            <button class="button" onclick="location.href='user_details_dl.html'">View Details</button>
+        </div>
+    </div>
+    <script>
+        function openTab(tabId, element) {
+            document.querySelectorAll('.content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
